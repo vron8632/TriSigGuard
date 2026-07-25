@@ -47,3 +47,7 @@ paper/*.out
 paper/*.synctex.gz
 paper/*.fls
 paper/*.fdb_latexmk
+
+# Paper (not in repo)
+paper/
+notes/
