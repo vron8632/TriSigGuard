@@ -1,0 +1,49 @@
+{
+  "model": "CrossGuard",
+  "venue_target": "IEEE TIFS",
+  "date": "2026-07-25",
+  "gpu": "RTX 4060 Ti (16GB)",
+  "results": {
+    "in_distribution": {
+      "coco_val": "100.0%"
+    },
+    "cross_model_generalization": {
+      "biggan_zero_shot": "45.4%",
+      "biggan_finetune_1epoch": "99.9%",
+      "improvement": "+54.5%"
+    },
+    "jpeg_robustness": {
+      "q95": "100.0%",
+      "q75": "100.0%",
+      "q50": "100.0%",
+      "q30": "86.0%"
+    },
+    "ablation": {
+      "full_3pillar": "100.0%",
+      "wo_frequency": "54.0%",
+      "wo_spn": "50.5%",
+      "wo_watermark": "100.0%"
+    }
+  },
+  "comparison_with_resnet50": {
+    "biggan_clean_resnet50": "99.9%",
+    "biggan_clean_crossguard": "99.9%",
+    "jpeg_q75_resnet50": "97.5%",
+    "jpeg_q75_crossguard": "100.0%",
+    "jpeg_q50_resnet50": "95.1%",
+    "jpeg_q50_crossguard": "100.0%",
+    "jpeg_q30_resnet50": "90.4%",
+    "jpeg_q30_crossguard": "86.0%"
+  },
+  "model_size": {
+    "spn_extractor": "268K params",
+    "frequency_branch": "50K params",
+    "fusion_layer": "50K params",
+    "total_trainable": "368K params"
+  },
+  "training_time": {
+    "p3_joint_training": "~8.4 hours",
+    "genimage_finetune_1epoch": "~2.5 hours",
+    "resnet50_baseline_5epochs": "~49 minutes"
+  }
+}

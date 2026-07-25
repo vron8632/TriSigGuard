@@ -1,0 +1,49 @@
+# Data (大文件)
+data/
+checkpoints/
+*.pth
+*.pt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+nohup.out
+
+# Results (只保留 json 结果描述, 不保留大文件)
+results/*.json
+
+# Temp
+tmp/
+temp/
+*.tmp
+*.zip
+
+# Latex auxiliary
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
