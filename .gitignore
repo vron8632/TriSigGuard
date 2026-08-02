@@ -51,3 +51,6 @@ paper/*.fdb_latexmk
 # Paper (not in repo)
 paper/
 notes/
+
+# References (papers not in repo)
+references/

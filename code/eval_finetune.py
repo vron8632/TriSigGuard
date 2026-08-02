@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CrossGuard — Fine-tune 模型评估"""
+"""TriSigGuard — Fine-tune 模型评估"""
 import sys, torch, time, os
 sys.path.insert(0, '.')
 import cfg
@@ -16,7 +16,7 @@ SAVE = cfg.SAVE_DIR
 t0 = time.time()
 
 print('='*50)
-print('  CrossGuard — Fine-tune 评估')
+print('  TriSigGuard — Fine-tune 评估')
 print('='*50)
 
 # 加载模型

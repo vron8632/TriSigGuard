@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CrossGuard vs ResNet-50 — 完整对比实验
+TriSigGuard vs ResNet-50 — 完整对比实验
 比 ResNet-50 在 BigGAN AI 检测上的表现, 含 JPEG 鲁棒性
 """
 import sys, os, time, torch, io, json
@@ -70,10 +70,10 @@ def build_dataset(genimage_dir, coco_dir, max_ai=30000, max_real=30000, split='v
 
 device = torch.device('cuda')
 print('='*60)
-print('  CrossGuard vs ResNet-50 — Baseline 对比')
+print('  TriSigGuard vs ResNet-50 — Baseline 对比')
 print('='*60)
 
-genimage_dir = '/media/oyp/数据/Projects/DuetGuard/CrossGuard/data/GenImage/BigGAN'
+genimage_dir = '/media/oyp/数据/Projects/DuetGuard/TriSigGuard/data/GenImage/BigGAN'
 
 # ── 训练集 ──
 print('\n[1/4] 构建训练集...')
@@ -154,7 +154,7 @@ for q in [95, 75, 50, 30]:
 
 results['best_clean_acc'] = f'{best_acc:.1f}%'
 
-# ── CrossGuard 对比 ──
+# ── TriSigGuard 对比 ──
 print(f'\n{"="*60}')
 print(f'  对比汇总')
 print(f'{"="*60}')
@@ -162,7 +162,7 @@ cg_results = {
     'BigGAN clean': '99.9%', 'jpeg_q75': '100%',
     'jpeg_q50': '100%', 'jpeg_q30': '86%'
 }
-print(f'  {"测试条件":<20s} {"ResNet-50":<15s} {"CrossGuard":<15s}')
+print(f'  {"测试条件":<20s} {"ResNet-50":<15s} {"TriSigGuard":<15s}')
 print(f'  {"-"*50}')
 for test in ['BigGAN clean', 'jpeg_q75', 'jpeg_q50', 'jpeg_q30']:
     rn = results.get(f'jpeg_q{test.split("_")[-1]}' if 'jpeg' in test else results.get('best_clean_acc', '?'), '?')

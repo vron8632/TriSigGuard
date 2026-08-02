@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CrossGuard 评估脚本
+TriSigGuard 评估脚本
 评估: 跨模型泛化、JPEG 鲁棒性、消融实验
 """
 import sys, os, json, time
@@ -163,7 +163,7 @@ def run_evaluation(args):
     phase = args.get('phase', 'P3')
 
     print(f'\n{"="*60}')
-    print(f'  CrossGuard Evaluation (phase={phase})')
+    print(f'  TriSigGuard Evaluation (phase={phase})')
     print(f'  Device: {device}')
     print(f'{"="*60}')
 

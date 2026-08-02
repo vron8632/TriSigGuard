@@ -1,10 +1,10 @@
 """
-CrossGuard: 三支柱联合训练配置
+TriSigGuard: 三支柱联合训练配置
 频域引导的跨模型泛化深度伪造检测
 """
 import os
 
-BASE_DIR = '/media/oyp/数据/Projects/DuetGuard/CrossGuard'
+BASE_DIR = '/media/oyp/数据/Projects/DuetGuard/TriSigGuard'
 
 # ── 已有数据 ──
 COCO_TRAIN_DIR = '/media/oyp/数据/Projects/DuetGuard/data/coco/train2017'

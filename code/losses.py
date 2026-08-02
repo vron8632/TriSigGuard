@@ -6,7 +6,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 
-class CrossGuardLoss(nn.Module):
+class TriSigGuardLoss(nn.Module):
     def __init__(self, lambda_qual=0.1, lambda_fp=0.5,
                  lambda_consist=0.3, lambda_freq=0.2):
         super().__init__()

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CrossGuard 三支柱联合训练
+TriSigGuard 三支柱联合训练
 阶段: P0=快速验证, P3=三支柱联合训练, FULL=跨模型全量训练
 支持断点续训，每阶段结果独立保存
 """
@@ -14,7 +14,7 @@ import numpy as np
 from models import SPNExtractor, MultiScaleDCTAttention, FusionLayer
 from models.adapter import WatermarkBranch
 from data.dataset import JointTrainDataset, GenImageDataset, CrossModelEvalDataset
-from losses import CrossGuardLoss
+from losses import TriSigGuardLoss
 import cfg
 
 PHASE = cfg.PHASE
@@ -82,7 +82,7 @@ def build_model(device, phase):
     fusion = FusionLayer(evidence_dim=EVIDENCE_DIM, num_classes=NUM_CLASSES).to(device)
 
     if RESUME and phase in ('P3', 'FULL'):
-        ckpt_files = sorted(glob.glob(os.path.join(SAVE_DIR, f'crossguard_{phase}_epoch*.pth')))
+        ckpt_files = sorted(glob.glob(os.path.join(SAVE_DIR, f'trisigguard_{phase}_epoch*.pth')))
         if ckpt_files:
             latest_ckpt = ckpt_files[-1]
             ckpt_data = torch.load(latest_ckpt, map_location='cpu', weights_only=True)
@@ -222,7 +222,7 @@ def phase_epochs(phase):
 
 def main():
     print('=' * 60)
-    print(f'  CrossGuard v1.0 — 三支柱联合训练')
+    print(f'  TriSigGuard v1.0 — 三支柱联合训练')
     print(f'  Phase: {PHASE} | Device: cuda' if torch.cuda.is_available()
           else f'  Phase: {PHASE} | Device: CPU (slower)')
     print(f'  Epochs: {phase_epochs(PHASE)} | Batch: {BATCH_SIZE} | FP16: {FP16}')
@@ -253,17 +253,17 @@ def main():
     t_params += sum(p.numel() for p in freq_branch.parameters() if p.requires_grad)
     print(f'[Model] Trainable params: {t_params:,}')
 
-    criterion = CrossGuardLoss(
+    criterion = TriSigGuardLoss(
         lambda_qual=LAMBDA_QUAL, lambda_fp=LAMBDA_FP,
         lambda_consist=LAMBDA_CONSIST, lambda_freq=LAMBDA_FREQ)
     opt = build_optimizers(spn, freq_branch, fusion, PHASE)
     scaler = torch.cuda.amp.GradScaler(enabled=(device.type == 'cuda' and FP16))
-    writer = SummaryWriter(os.path.join(LOG_DIR, f'crossguard_{PHASE}'))
+    writer = SummaryWriter(os.path.join(LOG_DIR, f'trisigguard_{PHASE}'))
 
     start_epoch = 0
     best_loss = float('inf')
     if RESUME and PHASE in ('P3', 'FULL'):
-        ckpt_files = sorted(glob.glob(os.path.join(SAVE_DIR, f'crossguard_{PHASE}_epoch*.pth')))
+        ckpt_files = sorted(glob.glob(os.path.join(SAVE_DIR, f'trisigguard_{PHASE}_epoch*.pth')))
         if ckpt_files:
             latest_ckpt = ckpt_files[-1]
             ckpt_data = torch.load(latest_ckpt, map_location='cpu', weights_only=True)
@@ -307,7 +307,7 @@ def main():
             print(f'  [Save] New best model (loss={avg_loss:.4f})')
 
         if (epoch + 1) % 5 == 0 or epoch == total_epochs - 1:
-            ckpt_path = os.path.join(SAVE_DIR, f'crossguard_{PHASE}_epoch{epoch+1:03d}.pth')
+            ckpt_path = os.path.join(SAVE_DIR, f'trisigguard_{PHASE}_epoch{epoch+1:03d}.pth')
             torch.save({
                 'epoch': epoch + 1,
                 'fusion': fusion.state_dict(),
@@ -320,7 +320,7 @@ def main():
             }, ckpt_path)
             print(f'  [Checkpoint] Saved to {os.path.basename(ckpt_path)}')
 
-        ckpt_files = sorted(glob.glob(os.path.join(SAVE_DIR, f'crossguard_{PHASE}_epoch*.pth')))
+        ckpt_files = sorted(glob.glob(os.path.join(SAVE_DIR, f'trisigguard_{PHASE}_epoch*.pth')))
         for f in ckpt_files[:-3]:
             os.remove(f)
 

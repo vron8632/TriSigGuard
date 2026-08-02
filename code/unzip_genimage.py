@@ -6,7 +6,7 @@ GenImage ZIP 扫描解压器 v5
 """
 import os, struct, time, zlib
 
-GENIMAGE_DIR = "/media/oyp/数据/Projects/DuetGuard/CrossGuard/data/GenImage"
+GENIMAGE_DIR = "/media/oyp/数据/Projects/DuetGuard/TriSigGuard/data/GenImage"
 COCO_VAL = "/media/oyp/数据/Projects/DuetGuard/data/coco/val2017"
 
 GENERATORS = [

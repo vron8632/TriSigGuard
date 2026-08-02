@@ -5,8 +5,8 @@ BigGAN 训练集提取器 — 用 Python 顺序扫描 PK\x03\x04 本地文件头
 """
 import os, struct, zlib, time
 
-GEN_DIR = "/media/oyp/数据/Projects/DuetGuard/CrossGuard/data/GenImage/BigGAN"
-PREFIX = "imagenet_ai_0419_biggan"
+GEN_DIR = "/media/oyp/数据/Projects/DuetGuard/TriSigGuard/data/GenImage/stable_diffusion_v_1_4"
+PREFIX = "imagenet_ai_0419_sdv4-003"
 VAL_AI = os.path.join(GEN_DIR, "train", "ai")
 
 def extract_tarin():

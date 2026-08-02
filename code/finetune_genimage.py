@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CrossGuard — 跨模型泛化 fine-tune
+TriSigGuard — 跨模型泛化 fine-tune
 用 GenImage(BigGAN) 数据 fine-tune 已训练的 P3 模型
 每个 epoch 后: 保存全部 3 个权重 + 在 held-out 上评估
 """
@@ -100,14 +100,14 @@ def evaluate(wm, spn, freq, fusion, loader, device):
 
 def main():
     print('=' * 60)
-    print('  CrossGuard — GenImage Fine-Tune')
+    print('  TriSigGuard — GenImage Fine-Tune')
     print('  每 epoch: 保存权重 + 评估 held-out')
     print('=' * 60)
 
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
     # ── 数据 ──
-    genimage_dir = '/media/oyp/数据/Projects/DuetGuard/CrossGuard/data/GenImage/BigGAN'
+    genimage_dir = '/media/oyp/数据/Projects/DuetGuard/TriSigGuard/data/GenImage/BigGAN'
     ds_train = GenImageFinetuneDataset(genimage_dir, cfg.COCO_TRAIN_DIR,
         img_size=cfg.IMAGE_SIZE, split='train', max_per_class=30000, is_eval=True)
     loader = DataLoader(ds_train, batch_size=cfg.BATCH_SIZE, shuffle=True,

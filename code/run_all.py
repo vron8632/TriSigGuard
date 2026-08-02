@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CrossGuard — 一键运行实验
+TriSigGuard — 一键运行实验
 用法: python run_all.py [--phase P0|P3|FULL]
 
 流程:
@@ -148,7 +148,7 @@ def step_summary(phase, t_total):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='CrossGuard: One-Click Experiment Suite')
+    parser = argparse.ArgumentParser(description='TriSigGuard: One-Click Experiment Suite')
     parser.add_argument('--phase', default='P0', choices=['P0', 'P3', 'FULL'],
                         help='Training phase (default: P0 for quick test)')
     parser.add_argument('--skip-training', action='store_true',
@@ -160,7 +160,7 @@ def main():
     t_start = time.time()
 
     print(f'\n{"█"*60}')
-    print(f'  CrossGuard — 三支柱跨模型深度伪造检测')
+    print(f'  TriSigGuard — 三支柱跨模型深度伪造检测')
     print(f'  阶段: {args.phase} | GPU: RTX 4060 Ti (16GB)')
     print(f'  时间: {time.strftime("%Y-%m-%d %H:%M:%S")}')
     print(f'{"█"*60}\n')
